@@ -1,0 +1,30 @@
+{
+  "dt": {
+    "max_depth": 6,
+    "min_samples_leaf": 2000
+  },
+  "rf": {
+    "max_depth": 12,
+    "min_samples_leaf": 500,
+    "max_features": 0.2
+  },
+  "logreg": {
+    "C": 0.001
+  },
+  "mlp": {
+    "hidden_layer_sizes": [
+      64,
+      32
+    ],
+    "alpha": 0.001
+  },
+  "xgb": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "min_child_weight": 1000,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1,
+    "n_estimators": 475
+  }
+}
