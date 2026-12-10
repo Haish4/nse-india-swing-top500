@@ -1,0 +1,10 @@
+# Daily update on weekdays at 19:30 IST (14:00 UTC). NSE publishes the bhavcopy, delivery,
+# indices and participant OI files between ~18:00 and 19:00 IST.
+# Edit the paths, then install with:  crontab cron/crontab.txt
+0 14 * * 1-5 cd /path/to/project && /path/to/.venv/bin/python run_pipeline.py --mode download >> logs/cron.log 2>&1
+
+# Weekly research refresh (retrain + re-simulate) on Saturday morning
+0 4 * * 6 cd /path/to/project && /path/to/.venv/bin/python run_pipeline.py --mode file --steps train simulate analysis predict >> logs/cron.log 2>&1
+
+# Windows Task Scheduler equivalent:
+#   schtasks /Create /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 19:30 /TN NSESwing /TR "cmd /c cd /d D:\path\to\project && .venv\Scripts\python run_pipeline.py >> logs\cron.log 2>&1"
