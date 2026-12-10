@@ -1,0 +1,15 @@
+{
+  "model": "pred_xgb",
+  "strategy": "ex6_top20",
+  "params": {
+    "k": 20,
+    "min_prob_pct": 0.0,
+    "stop_loss": null,
+    "prob_sizing": true,
+    "regime": false,
+    "hedge": false,
+    "extend": true,
+    "capital": 1000000.0
+  },
+  "thr95": 0.6073993384838103
+}
