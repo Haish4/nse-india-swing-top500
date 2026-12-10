@@ -1,0 +1,17 @@
+# data never goes to GitHub (course rule): restore it with `python -m src.storage pull`
+data/
+models/
+*.parquet
+*.zip
+*.joblib
+logs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# secrets (Telegram / broker tokens)
+.env
