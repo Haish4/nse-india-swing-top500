@@ -68,6 +68,11 @@ NSE's CDN temporarily blocks an IP after a burst of requests (HTTP 403), so the 
 one shared rate limiter (about 3 requests per second) and backs off together when blocked.
 Raw files and parsed tables are stored on disk / Hugging Face, **never in GitHub** (see 6).
 
+**Dataset copy** (parsed source tables, modelling dataset, prices and trained models) on Hugging Face:
+[`Haish4/nse-india-swing-top500`](https://huggingface.co/datasets/Haish4/nse-india-swing-top500).
+Restore it with `python -m src.storage pull Haish4/nse-india-swing-top500`, or rebuild from scratch
+with the download step.
+
 **Split and bonus adjustment without a corporate-actions feed:** on an ex-date NSE reports the
 *adjusted* previous close, so `close / prev_close - 1` is the clean daily return. Cumulating it
 gives an adjusted price series; the same factor adjusts open/high/low.
@@ -286,7 +291,7 @@ python run_pipeline.py --steps all
 python run_pipeline.py
 
 # 3) offline / reproduce without downloading: restore the data, then use the files
-python -m src.storage pull <user>/<repo>
+python -m src.storage pull Haish4/nse-india-swing-top500
 python run_pipeline.py --mode file                       # rebuild + latest trades
 python run_pipeline.py --mode file --steps train simulate analysis predict
 ```
@@ -297,7 +302,7 @@ network and works from the parsed tables / dataset on disk (or restored from Hug
 **Incremental loading and storage outside GitHub.** The downloader skips files already on disk and
 remembers exchange holidays; `parse.py` only parses raw files whose date is not yet in the parquet
 tables. The parsed tables, dataset and models are pushed to a Hugging Face dataset repo with
-`python -m src.storage push <user>/<repo>`; `data/` and `models/` are git-ignored.
+`python -m src.storage push Haish4/nse-india-swing-top500`; `data/` and `models/` are git-ignored.
 
 **Cron.** `cron/crontab.txt`: weekdays at 19:30 IST (after NSE publishes the day's files) the daily
 update runs and prints/sends the next session's orders; on Saturdays the models are retrained and the
